@@ -1,0 +1,463 @@
+/**
+ * @module DeepDive Styles
+ * @description 深度解析与问答样式。深度释义展开区、聊天对话框、消息气泡、输入框。
+ * @author Marx-Nexus Team
+ * @version 1.0.0
+ * @dependencies base.css, animations.css
+ */
+
+/* 深度解析区域容器 */
+.panel__deep-dive {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height var(--anim-slow) ease, opacity var(--anim-slow) ease;
+    border-top: 1px solid rgba(255, 255, 255, 0);
+}
+
+.panel__deep-dive--expanded {
+    max-height: 600px;
+    opacity: 1;
+    overflow-y: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 深度解析内容区 */
+.panel__deep-dive__content {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.panel__deep-dive__title {
+    font-size: var(--font-size-sm);
+    color: var(--accent-warm);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.panel__deep-dive__text {
+    font-size: var(--font-size-base);
+    line-height: 1.9;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+}
+
+/* 追问按钮行：继续追问 + 历史 */
+.panel__deep-dive__qna-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+/* 追问触发按钮 */
+.panel__deep-dive__qna-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: var(--font-size-sm);
+    color: var(--accent-secondary);
+    background: rgba(129, 199, 132, 0.1);
+    border: 1px solid rgba(129, 199, 132, 0.3);
+    border-radius: var(--btn-radius);
+    transition: all var(--anim-fast) ease;
+    cursor: pointer;
+}
+
+.panel__deep-dive__qna-trigger:hover {
+    background: rgba(129, 199, 132, 0.2);
+    border-color: var(--accent-secondary);
+}
+
+/* 历史查看按钮：与继续追问视觉上稍微区分 */
+.panel__deep-dive__qna-history-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--btn-radius);
+    transition: all var(--anim-fast) ease;
+    cursor: pointer;
+}
+
+.panel__deep-dive__qna-history-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: var(--text-primary);
+}
+
+/* 导出按钮：与历史按钮风格相近，蓝紫色点缀 */
+.panel__deep-dive__qna-export-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: var(--font-size-sm);
+    color: var(--accent-glow);
+    background: rgba(79, 195, 247, 0.08);
+    border: 1px solid rgba(79, 195, 247, 0.25);
+    border-radius: var(--btn-radius);
+    transition: all var(--anim-fast) ease;
+    cursor: pointer;
+}
+
+.panel__deep-dive__qna-export-btn:hover {
+    background: rgba(79, 195, 247, 0.16);
+    border-color: rgba(79, 195, 247, 0.45);
+}
+
+/* 历史追问区块（折叠展开的只读视图） */
+.panel__deep-dive__qna-history {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    border-radius: var(--panel-radius);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.panel__deep-dive__qna-history__title {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+}
+
+.panel__deep-dive__qna-history__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.panel__deep-dive__qna-history__msg {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+.panel__deep-dive__qna-history__msg--user {
+    align-self: flex-end;
+    max-width: 85%;
+    background: rgba(100, 181, 246, 0.14);
+    border: 1px solid rgba(100, 181, 246, 0.24);
+    color: var(--text-primary);
+}
+
+.panel__deep-dive__qna-history__msg--assistant {
+    align-self: flex-start;
+    max-width: 95%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+/* 聊天对话框容器 */
+.chat-dialog {
+    margin-top: var(--spacing-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--panel-radius);
+    background: rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+/* 聊天消息列表区 */
+.chat-dialog__messages {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+/* 消息气泡 */
+.chat-dialog__message {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+/* 用户消息 - 右侧，蓝色背景 */
+.chat-dialog__message--user {
+    align-self: flex-end;
+    background: rgba(79, 195, 247, 0.2);
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    border-bottom-right-radius: 4px;
+}
+
+/* 流式 assistant 气泡：stable 走 markdown，tail 走纯文本 pre-wrap */
+.chat-dialog__message .chat-stream__stable:empty {
+    display: none;
+}
+.chat-dialog__message .chat-stream__tail {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.chat-dialog__message .chat-stream__tail:empty {
+    display: none;
+}
+
+/* AI消息 - 左侧，灰色背景 */
+.chat-dialog__message--assistant {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom-left-radius: 4px;
+}
+
+/* 追问上限提示 */
+.chat-dialog__limit-message {
+    align-self: center;
+    padding: 8px 16px;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    background: rgba(239, 83, 80, 0.1);
+    border: 1px solid rgba(239, 83, 80, 0.2);
+    border-radius: var(--btn-radius);
+    text-align: center;
+}
+
+/* AI思考中占位气泡 */
+.chat-dialog__thinking {
+    align-self: flex-start;
+    padding: 12px 18px;
+    min-width: 60px;
+}
+
+.chat-dialog__typing-dots {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.chat-dialog__typing-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    animation: chatTypingBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes chatTypingBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.35;
+    }
+    30% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
+/* 聊天输入区 */
+.chat-dialog__input-area {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chat-dialog__input {
+    flex: 1;
+    padding: 8px 14px;
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--input-radius);
+    outline: none;
+    transition: border-color var(--anim-fast) ease;
+}
+
+.chat-dialog__input:focus {
+    border-color: var(--accent-glow);
+}
+
+.chat-dialog__input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.chat-dialog__send-btn {
+    padding: 8px 16px;
+    font-size: var(--font-size-sm);
+    color: var(--accent-glow);
+    background: rgba(79, 195, 247, 0.15);
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    border-radius: var(--btn-radius);
+    transition: all var(--anim-fast) ease;
+    white-space: nowrap;
+}
+
+.chat-dialog__send-btn:hover {
+    background: rgba(79, 195, 247, 0.3);
+}
+
+.chat-dialog__send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ===================================
+   思考模式开关 chip（输入栏左侧）
+   =================================== */
+.chat-dialog__reasoning-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary, #aaa);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--btn-radius, 16px);
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--anim-fast, 0.2s) ease;
+    white-space: nowrap;
+}
+
+.chat-dialog__reasoning-toggle:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary, #fff);
+}
+
+.chat-dialog__reasoning-toggle.is-active {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(255, 200, 87, 0.35), rgba(255, 159, 67, 0.35));
+    border-color: rgba(255, 200, 87, 0.6);
+    box-shadow: 0 0 8px rgba(255, 200, 87, 0.25);
+}
+
+.chat-dialog__reasoning-toggle.is-active:hover {
+    background: linear-gradient(135deg, rgba(255, 200, 87, 0.5), rgba(255, 159, 67, 0.5));
+}
+
+.chat-dialog__reasoning-toggle.is-disabled,
+.chat-dialog__reasoning-toggle:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-tertiary, #666);
+}
+
+.chat-dialog__reasoning-toggle.is-disabled:hover,
+.chat-dialog__reasoning-toggle:disabled:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-tertiary, #666);
+}
+
+.chat-dialog__reasoning-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.chat-dialog__reasoning-icon .chat-dialog__reasoning-svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+.chat-dialog__reasoning-label {
+    font-size: 13px;
+}
+
+/* 思考折叠面板 summary 内的 SVG 灯泡 */
+.chat-stream__thinking-summary .chat-dialog__reasoning-svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.chat-stream__thinking-text {
+    line-height: 1;
+}
+
+/* ===================================
+   AI 气泡内的思考折叠面板
+   =================================== */
+.chat-stream__thinking {
+    margin: 0 0 10px 0;
+    padding: 0;
+    border: 1px dashed rgba(255, 200, 87, 0.4);
+    border-radius: 6px;
+    background: rgba(255, 200, 87, 0.06);
+    overflow: hidden;
+}
+
+.chat-stream__thinking-summary {
+    padding: 6px 10px;
+    font-size: 12px;
+    color: rgba(255, 200, 87, 0.9);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chat-stream__thinking-summary::-webkit-details-marker {
+    display: none;
+}
+
+.chat-stream__thinking-summary::before {
+    content: '▶';
+    font-size: 9px;
+    transition: transform 0.15s ease;
+}
+
+.chat-stream__thinking[open] > .chat-stream__thinking-summary::before {
+    transform: rotate(90deg);
+}
+
+.chat-stream__thinking-spinner {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: 4px;
+    border: 1.5px solid rgba(255, 200, 87, 0.3);
+    border-top-color: rgba(255, 200, 87, 0.9);
+    border-radius: 50%;
+    animation: chat-thinking-spin 0.7s linear infinite;
+}
+
+.chat-stream__thinking.is-done .chat-stream__thinking-spinner {
+    display: none;
+}
+
+.chat-stream__thinking-content {
+    margin: 0;
+    padding: 8px 12px;
+    font-family: var(--font-mono, 'Consolas', 'Menlo', monospace);
+    font-size: 12px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 300px;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px dashed rgba(255, 200, 87, 0.25);
+}
+
+@keyframes chat-thinking-spin {
+    to { transform: rotate(360deg); }
+}

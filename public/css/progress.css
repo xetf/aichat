@@ -1,0 +1,298 @@
+/**
+ * @module Progress Styles
+ * @description 学习进度抽屉样式。统计卡片、周活跃度图表、最近学习列表。
+ * @author Marx-Nexus Team
+ * @version 1.0.0
+ * @dependencies base.css, animations.css
+ */
+
+/* ===== 进度抽屉 ===== */
+
+.progress-drawer {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%) translateX(20px);
+    width: min(380px, calc(100vw - 48px));
+    max-height: min(78vh, 580px);
+    display: flex;
+    flex-direction: column;
+    background: rgba(16, 22, 35, 0.96);
+    border: 1px solid rgba(129, 199, 132, 0.22);
+    border-radius: var(--panel-radius);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-lg), 0 0 24px rgba(129, 199, 132, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--anim-normal) ease, transform var(--anim-normal) ease, visibility var(--anim-normal) ease;
+    overflow: hidden;
+    z-index: 30;
+}
+
+.progress-drawer--visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* 头部 */
+.progress-drawer__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+}
+
+.progress-drawer__title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.progress-drawer__subtitle {
+    margin-top: 4px;
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.progress-drawer__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.progress-drawer__close {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--text-secondary);
+    background: transparent;
+    cursor: pointer;
+    transition: background var(--anim-fast) ease, color var(--anim-fast) ease;
+}
+
+.progress-drawer__close:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+/* 内容区 */
+.progress-drawer__body {
+    flex: 1;
+    padding: 10px 12px;
+    overflow-y: auto;
+}
+
+/* 自定义滚动条 */
+.progress-drawer__body::-webkit-scrollbar { width: 5px; }
+.progress-drawer__body::-webkit-scrollbar-track { background: transparent; }
+.progress-drawer__body::-webkit-scrollbar-thumb { background: rgba(129, 199, 132, 0.3); border-radius: 3px; }
+
+/* ===== 统计卡片区 ===== */
+
+.progress-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 8px 8px 16px;
+}
+
+.progress-stat__card {
+    text-align: center;
+    padding: 16px 12px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, rgba(129, 199, 132, 0.08), rgba(102, 187, 106, 0.04));
+    border: 1px solid rgba(129, 199, 132, 0.15);
+}
+
+.progress-stat__number {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--accent-secondary);
+    /* 数字渐变色效果 */
+    background: linear-gradient(135deg, #81c784, #4fc3f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.progress-stat__label {
+    margin-top: 6px;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ===== 分区标题 ===== */
+
+.progress-section {
+    margin-bottom: 6px;
+}
+
+.progress-section__title {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    padding-left: 2px;
+}
+
+/* ===== 周活跃度柱状图 ===== */
+
+.progress-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 8px 4px 4px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+}
+
+.progress-bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.progress-bar-wrapper {
+    width: 100%;
+    max-width: 28px;
+    height: 56px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.progress-bar {
+    width: 100%;
+    min-height: 4px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(180deg, rgba(129, 199, 132, 0.8), rgba(129, 199, 132, 0.3));
+    transition: height 0.3s ease;
+}
+
+.progress-bar-label {
+    font-size: 9px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* ===== 最近学习列表 ===== */
+
+.progress-recent-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.progress-recent-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    transition: all var(--anim-fast) ease;
+}
+
+.progress-recent-item:last-child { margin-bottom: 0; }
+
+.progress-recent-item:hover {
+    transform: translateX(-2px);
+    border-color: rgba(129, 199, 132, 0.25);
+    background: rgba(129, 199, 132, 0.07);
+}
+
+.progress-recent-item__keyword {
+    color: var(--accent-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+}
+
+.progress-recent-item__time {
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* ===== 空状态/加载 ===== */
+
+.progress-drawer__loading,
+.progress-empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.progress-empty-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    opacity: 0.45;
+}
+
+.progress-empty-hint {
+    margin-top: 8px;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.progress-empty {
+    padding: 16px 12px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+}
+
+/* ===== 进度入口按钮 ===== */
+
+.progress-toggle-btn {
+    padding: 6px 14px;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--accent-secondary);
+    background: rgba(129, 199, 132, 0.1);
+    border: 1px solid rgba(129, 199, 132, 0.25);
+    border-radius: var(--input-radius);
+    cursor: pointer;
+    transition: all var(--anim-fast) ease;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.progress-toggle-btn:hover {
+    background: rgba(129, 199, 132, 0.18);
+    border-color: rgba(129, 199, 132, 0.45);
+    box-shadow: 0 0 12px rgba(129, 199, 132, 0.15);
+}
+
+/* ===== 移动端适配 ===== */
+
+@media (max-width: 768px) {
+    .progress-drawer {
+        right: 16px;
+        left: 16px;
+        width: auto;
+        max-height: 65vh;
+    }
+
+    .progress-stat__number { font-size: 26px; }
+    .progress-chart { height: 64px; }
+}

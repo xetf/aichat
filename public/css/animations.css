@@ -1,0 +1,127 @@
+/**
+ * @module Animations
+ * @description 公共动画关键帧。面板滑入/滑出、背景模糊切换、文字呼吸光效、AI加载动画。
+ * @author Marx-Nexus Team
+ * @version 1.0.0
+ * @dependencies base.css
+ */
+
+/* 文字呼吸光效动画 */
+@keyframes glow-pulse {
+    0%, 100% {
+        text-shadow: 0 0 10px var(--accent-glow), 0 0 20px rgba(79, 195, 247, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 15px var(--accent-glow), 0 0 30px rgba(79, 195, 247, 0.5), 0 0 45px rgba(79, 195, 247, 0.2);
+    }
+}
+
+/* 星光闪烁动画 */
+@keyframes starfield-twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* 面板滑入动画 - 从右向左 */
+@keyframes slide-in-right {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* 面板滑出动画 - 从左向右 */
+@keyframes slide-out-left {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+}
+
+/* 面板淡入动画 */
+@keyframes fade-in {
+    0% { opacity: 0; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* 面板淡出动画 */
+@keyframes fade-out {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.95); }
+}
+
+/* 内容向下展开动画 */
+@keyframes expand-down {
+    0% { max-height: 0; opacity: 0; overflow: hidden; }
+    100% { max-height: 600px; opacity: 1; overflow: visible; }
+}
+
+/* 内容向上收起动画 */
+@keyframes collapse-up {
+    0% { max-height: 600px; opacity: 1; overflow: visible; }
+    100% { max-height: 0; opacity: 0; overflow: hidden; }
+}
+
+/* 按钮呼吸光效 */
+@keyframes btn-glow {
+    0%, 100% { box-shadow: 0 0 5px rgba(79, 195, 247, 0.3); }
+    50% { box-shadow: 0 0 15px rgba(79, 195, 247, 0.6); }
+}
+
+/* 输入框聚焦光效 */
+@keyframes input-focus-glow {
+    0% { box-shadow: 0 0 5px var(--accent-glow); }
+    50% { box-shadow: 0 0 15px var(--accent-glow), 0 0 30px rgba(79, 195, 247, 0.3); }
+    100% { box-shadow: 0 0 5px var(--accent-glow); }
+}
+
+/* AI加载转圈动画 */
+@keyframes ai-loading-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* AI加载容器 */
+.ai-loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 32px 48px;
+    background: rgba(10, 15, 30, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(79, 195, 247, 0.2);
+}
+
+/* AI加载转圈 */
+.ai-loading__spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(79, 195, 247, 0.2);
+    border-top-color: #4fc3f7;
+    border-radius: 50%;
+    animation: ai-loading-spin 1s linear infinite;
+}
+
+/* AI加载文字 */
+.ai-loading__text {
+    color: #4fc3f7;
+    font-size: 16px;
+    font-weight: 500;
+    text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+}

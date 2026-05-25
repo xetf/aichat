@@ -1,0 +1,54 @@
+/**
+ * @module Console Styles
+ * @description 底部控制台样式。悬浮输入框容器、输入框聚焦动效。
+ * @author Marx-Nexus Team
+ * @version 1.0.0
+ * @dependencies base.css, animations.css
+ */
+
+.console {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    padding: 6px 8px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--input-radius);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-md);
+    transition: box-shadow var(--anim-fast) ease, border-color var(--anim-fast) ease;
+}
+
+.console:hover {
+    border-color: rgba(79, 195, 247, 0.4);
+}
+
+.console:focus-within {
+    border-color: var(--accent-glow);
+    box-shadow: var(--shadow-md), 0 0 15px rgba(79, 195, 247, 0.2);
+    animation: input-focus-glow 2s ease-in-out infinite;
+}
+
+.console__input {
+    width: min(70vw, 400px);
+    padding: 10px 16px;
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.console__input::placeholder {
+    color: var(--text-muted);
+    transition: color var(--anim-fast) ease;
+}
+
+.console__input:focus::placeholder {
+    color: var(--text-secondary);
+}

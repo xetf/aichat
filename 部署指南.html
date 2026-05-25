@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>部署向导</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafc;   
+            font-family: system-ui, -apple-system, 'Inter', 'Helvetica Neue', 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* 主容器 */
+        .guide-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* 页眉区 */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            background: linear-gradient(135deg, #1e293b 0%, #2d3a4e 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #5b6e8c;
+            border-top: 1px solid #e9edf2;
+            display: inline-block;
+            padding-top: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        .step-progress {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0 1rem;
+        }
+        .step-dot {
+            width: 40px;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .step-dot.active {
+            background: #1e293b;
+            width: 56px;
+        }
+		
+        .step-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03), 0 4px 8px rgba(0, 0, 0, 0.02);
+            padding: 2rem 2rem 2rem 2rem;
+            margin-bottom: 2.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #f0f2f5;
+        }
+        .step-card:hover {
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 0.75rem;
+        }
+        .step-badge {
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: #f1f5f9;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            color: #334155;
+            letter-spacing: 0.3px;
+        }
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-top: 0.25rem;
+        }
+        .step-desc {
+            color: #475569;
+            margin-bottom: 1.5rem;
+        }
+
+        /* 表格样式干净 */
+        .clean-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 1rem 0 1.5rem;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .clean-table th {
+            text-align: left;
+            padding: 0.9rem 1rem;
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #1e293b;
+            border-bottom: 1px solid #eef2f6;
+        }
+        .clean-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #f0f4f9;
+            color: #334155;
+        }
+        .clean-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 提示块 */
+        .info-block {
+            background: #fefce8;
+            border-left: 4px solid #eab308;
+            padding: 1rem 1.25rem;
+            border-radius: 1rem;
+            margin: 1.2rem 0;
+            font-size: 0.9rem;
+            background-color: #fefce8;
+            color: #854d0e;
+        }
+        .tip-block {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            border-radius: 1rem;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        .code-inline {
+            background: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-family: 'SF Mono', 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #0f172a;
+        }
+        pre {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 1rem;
+            overflow-x: auto;
+            font-family: 'SF Mono', monospace;
+            font-size: 0.8rem;
+            border: 1px solid #edf2f7;
+            margin: 1rem 0;
+            color: #0f172a;
+        }
+        .btn-next {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #ffffff;
+        }
+        .btn-next:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            transform: translateY(-1px);
+        }
+        .flex-end {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .feature-badge {
+            background: #f1f5f9;
+            border-radius: 32px;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+        hr {
+            margin: 1rem 0;
+            border: none;
+            border-top: 1px solid #eef2f8;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            border-top: 1px solid #eef2f8;
+            padding-top: 2rem;
+        }
+        @media (max-width: 640px) {
+            .guide-container {
+                padding: 1.5rem 1rem;
+            }
+            .step-card {
+                padding: 1.5rem;
+            }
+            .step-title {
+                font-size: 1.5rem;
+            }
+            .clean-table th, .clean-table td {
+                padding: 0.6rem;
+            }
+        }
+        .warning-soft {
+            background: #fff1f0;
+            border-left: 4px solid #dc2626;
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="guide-container">
+    <div class="hero">
+        <h1>✦ 部署向导</h1>
+        <div class="sub">逐步完成安装</div>
+        <div class="step-progress" id="progressDots">
+            <!-- 动态js生成进度点 -->
+        </div>
+    </div>
+
+    <!-- ================= 步骤 1 : 环境要求 ================= -->
+    <div class="step-card" id="step1">
+        <div class="card-header">
+            <span class="step-badge">步骤 1 / 6</span>
+            <span class="feature-badge">必须检查</span>
+        </div>
+        <div class="step-title">环境准备</div>
+        <div class="step-desc">满足 PHP 版本及扩展要求，确保核心功能可用。</div>
+        
+        <p><strong>PHP 版本</strong>：8.1 ~ 8.4（推荐 8.2+），SQLite 已内置无需额外安装。</p>
+        
+        <p><strong>必须启用的 PHP 扩展</strong></p>
+        <table class="clean-table">
+            <thead>
+                <tr><th>扩展</th><th>用途</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code class="code-inline">pdo_sqlite</code></td><td>数据库连接</td><td>必须</td></tr>
+                <tr><td><code class="code-inline">curl</code></td><td>AI 接口调用</td><td>必须</td></tr>
+                <tr><td><code class="code-inline">mbstring</code></td><td>多字节处理</td><td>必须</td></tr>
+                <tr><td><code class="code-inline">json</code></td><td>JSON 处理</td><td>默认启用</td></tr>
+                <tr><td><code class="code-inline">openssl</code></td><td>HTTPS 请求</td><td>默认启用</td></tr>
+            </tbody>
+        </table>
+        
+        <p><strong>可选扩展（Office 文件生成）</strong></p>
+        <table class="clean-table">
+            <thead><tr><th>扩展</th><th>不安装后果</th></tr></thead>
+            <tbody>
+                <tr><td><code class="code-inline">zip</code></td><td>Word/Excel/PPT 无法生成</td></tr>
+                <tr><td><code class="code-inline">xml</code> / <code class="code-inline">xmlwriter</code></td><td>Word 文档无法生成</td></tr>
+                <tr><td><code class="code-inline">dom</code></td><td>Word 文档无法生成</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="tip-block">
+            验证扩展是否启用 (Windows): <code class="code-inline">php -m | findstr pdo_sqlite</code><br>
+            如未启用：编辑 <code class="code-inline">php.ini</code>，取消注释 <code class="code-inline">extension=pdo_sqlite</code> 等，重启 PHP 服务。
+        </div>
+        <div class="flex-end">
+            <button class="btn-next" data-next="step2">下一步：安装依赖 →</button>
+        </div>
+    </div>
+
+    <!-- ================= 步骤 2 : Composer 依赖（可选） ================= -->
+    <div class="step-card" id="step2">
+        <div class="card-header">
+            <span class="step-badge">步骤 2 / 6</span>
+            <span class="feature-badge">按需选择</span>
+        </div>
+        <div class="step-title">Composer 与 Office 支持</div>
+        <div class="step-desc">如果不需要导出 Word/Excel/PPT，可完全跳过此步骤。</div>
+        <p>项目使用 Composer 管理 <strong>PHPWord / PHPSpreadSheet / PHPPresentation</strong> 库，仅影响办公文档导出功能。</p>
+        <div class="info-block">
+            不安装 Composer 依赖：核心功能（概念探索、AI对话、图谱、笔记、收藏等）完全正常，但聊天中的 Word/Excel/PPT 导出将无法使用。
+        </div>
+        <p>安装方法（在项目根目录执行）：</p>
+        <pre>composer install</pre>
+        <div class="tip-block">
+            若您已安装 Composer 且需要完整 Office 生成能力，请运行上述命令。<br>
+            提示：同时需要启用可选扩展（zip、xml、dom 等），否则即便安装依赖也无法正常生成文档。
+        </div>
+        <div class="flex-end">
+            <button class="btn-next" data-next="step3">下一步：部署操作 →</button>
+        </div>
+    </div>
+
+    <!-- ================= 步骤 3 : 部署核心步骤（解压、启动、安装向导） ================= -->
+    <div class="step-card" id="step3">
+        <div class="card-header">
+            <span class="step-badge">步骤 3 / 6</span>
+            <span class="feature-badge"> 一键安装流程</span>
+        </div>
+        <div class="step-title">部署 & 安装向导</div>
+        <div class="step-desc">从解压到启动服务，自动完成数据库与配置。</div>
+        
+        <div class="grid-2col">
+            <div><span class="feature-badge">① 解压项目</span><br>将压缩包解压到目录，例如 <code class="code-inline">D:\myproject\sxxk</code></div>
+            <div><span class="feature-badge">② 配置 PHP</span><br>确保 <code class="code-inline">php.ini</code> 已启用必须扩展（见步骤1）。</div>
+            <div><span class="feature-badge">③ 启动服务</span><br>进入项目根目录，执行：<br> <code class="code-inline">php -S localhost:8000 -t public</code></div>
+            <div><span class="feature-badge">④ 访问安装页面</span><br>浏览器打开 <code class="code-inline">http://localhost:8000/setup/</code></div>
+        </div>
+        
+        <div class="tip-block" style="background:#f1f5f9;">
+             安装向导全自动执行以下任务：
+            <ul style="margin-top: 0.5rem; margin-left: 1.2rem;">
+                <li>✓ 环境检查，验证PHP版本及扩展</li>
+                <li>✓ 引导填写站点地址、AI接口密钥等信息</li>
+                <li>✓ 自动生成 <code class="code-inline">.env</code> 配置文件</li>
+                <li>✓ 自动创建 SQLite 数据库并执行数据迁移</li>
+                <li>✓ 创建管理员账号</li>
+            </ul>
+        </div>
+        
+        <div class="warning-soft">
+           安全提醒：安装完成后，<strong>务必删除 public 目录下的 setup 文件夹</strong> 以禁用安装向导，防止未授权访问。
+        </div>
+        
+        <div class="info-block">
+          如果权限导致安装向导报错（如扩展检测异常），可临时赋予项目目录 0777 权限，重启服务。安装完成后降级权限。
+        </div>
+        <div class="flex-end">
+            <button class="btn-next" data-next="step4">下一步：生产优化 →</button>
+        </div>
+    </div>
+
+    <!-- ================= 步骤 4 : 生产环境建议 ================= -->
+    <div class="step-card" id="step4">
+        <div class="card-header">
+            <span class="step-badge">步骤 4 / 6</span>
+            <span class="feature-badge"> 性能 & 安全</span>
+        </div>
+        <div class="step-title">生产环境配置建议</div>
+        <div class="step-desc">切换到正式部署时，提升稳定性和安全性。</div>
+        <ul style="margin: 1rem 0 1rem 1.5rem; display: flex; flex-direction: column; gap: 0.6rem;">
+            <li>🔹 使用 <strong>Nginx / OpenResty + PHP-FPM</strong> 代替 PHP 内置服务器，并发能力更强。</li>
+            <li>🔹 站点根目录指向 <code class="code-inline">public/</code> 目录，避免项目源码暴露。</li>
+            <li>🔹 修改 <code class="code-inline">.env</code> 文件：<code class="code-inline">APP_DEBUG=false</code> ，<code class="code-inline">SSL_VERIFY=true</code>。</li>
+            <li>🔹 启用 HTTPS，保护数据传输与 AI 接口调用。</li>
+            <li>🔹 定期备份 SQLite 数据库文件（位于 <code class="code-inline">database/</code> 目录）。</li>
+        </ul>
+        <div class="tip-block">
+            如使用反向代理，请配置重写规则以支持前端路由。
+        </div>
+        <div class="flex-end">
+            <button class="btn-next" data-next="step5">下一步：常见问题 →</button>
+        </div>
+    </div>
+
+    <!-- ================= 步骤 5 : 常见问题 FAQ ================= -->
+    <div class="step-card" id="step5">
+        <div class="card-header">
+            <span class="step-badge">步骤 5 / 6</span>
+            <span class="feature-badge"> 排障手册</span>
+        </div>
+        <div class="step-title">常见问题与解决方案</div>
+        <div style="margin-top: 1rem;">
+            <div style="margin-bottom: 1.4rem;">
+                <p style="font-weight: 600;">💠 安装好扩展但向导仍提示未安装？</p>
+                <p>检查文件权限，赋予整个项目 0777 权限（临时），重启 PHP 服务。安装完成后可降级权限。同时确认 php.ini 修改后服务已重启。</p>
+            </div>
+            <div style="margin-bottom: 1.4rem;">
+                <p style="font-weight: 600;">💠 提示 "PDO SQLite 未安装" 怎么办？</p>
+                <p>在 php.ini 中找到 <code class="code-inline">;extension=pdo_sqlite</code>，删除分号，重启 PHP 或 PHP-FPM。</p>
+            </div>
+            <div style="margin-bottom: 1.4rem;">
+                <p style="font-weight: 600;">💠 生成 Word 文档报错？</p>
+                <p>确认已执行 <code class="code-inline">composer install</code>，并启用 <code class="code-inline">zip</code>、<code class="code-inline">xml</code>、<code class="code-inline">xmlwriter</code>、<code class="code-inline">dom</code> 扩展。</p>
+            </div>
+            <div style="margin-bottom: 1.4rem;">
+                <p style="font-weight: 600;">💠 AI 接口调用失败？</p>
+                <p>检查 <code class="code-inline">.env</code> 中的 <code class="code-inline">DEEPSEEK_API_KEY</code> 是否正确，以及 <code class="code-inline">curl</code> 扩展是否启用，确认网络可访问 AI 服务。</p>
+            </div>
+            <div>
+                <p style="font-weight: 600;">💠 安装完成后如何再次访问安装向导？</p>
+                <p>为安全请勿保留 setup 目录。如需重新配置，请从备份恢复或手动配置 .env。</p>
+            </div>
+        </div>
+        <div class="flex-end">
+            <button class="btn-next" data-next="step6">下一步：聊天功能配置 →</button>
+        </div>
+    </div>
+
+    <!-- ================= 步骤 6 : 启动聊天模块 · 最终提醒 ================= -->
+    <div class="step-card" id="step6">
+        <div class="card-header">
+            <span class="step-badge">步骤 6 / 6</span>
+            <span class="feature-badge">最后一步</span>
+        </div>
+        <div class="step-title">激活聊天 & 完成部署</div>
+        <div class="step-desc">开启沉浸式 AI 对话体验</div>
+        <div class="info-block" style="background: #eef2ff; border-left-color: #4f46e5;">
+            <strong>要想启动聊天功能，请在后台聊天模块进行进一步的配置。</strong><br>
+            安装完成后登录管理员账户，导航至「聊天模块」设置，配置对话模型参数、即可为前端提供完整的 AI 对话服务。
+        </div>
+        <p> 已完成所有基础部署：环境检测、扩展启用、可选依赖、安装向导执行、安全加固建议。</p>
+        <p>最终检查清单：</p>
+        <ul style="margin: 0.5rem 0 0 1.5rem;">
+            <li>✔ 确认 <code class="code-inline">public/setup</code> 目录已删除</li>
+            <li>✔ 验证 <code class="code-inline">.env</code> 中 API 密钥与站点地址准确</li>
+            <li>✔ 设置管理员账户并测试登录</li>
+            <li>✔ 后台聊天模块配置必要接口与模型（DeepSeek 或其他）</li>
+        </ul>
+        <div class="tip-block" style="margin-top: 1rem;">
+            部署完毕
+        </div>
+        <div class="flex-end">
+            <button class="btn-next" id="finishGuide" style="background:#1e293b; color:white; border:none;">查看部署完成</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 部署向导</p>
+    </footer>
+</div>
+
+<script>
+    // 步骤卡片平滑滚动 + 进度点高亮
+    const steps = ['step1', 'step2', 'step3', 'step4', 'step5', 'step6'];
+    let currentStepIndex = 0;
+
+    // 创建动态进度点 (简洁圆点横线风格)
+    const progressContainer = document.getElementById('progressDots');
+    function updateProgressDots(activeIndex) {
+        if (!progressContainer) return;
+        progressContainer.innerHTML = '';
+        steps.forEach((_, idx) => {
+            const dot = document.createElement('div');
+            dot.classList.add('step-dot');
+            if (idx === activeIndex) dot.classList.add('active');
+            progressContainer.appendChild(dot);
+        });
+    }
+
+    // 高亮当前可见步骤(根据滚动位置检测)
+    function highlightCurrentStepOnScroll() {
+        let maxVisible = 0;
+        let activeIdx = 0;
+        for (let i = 0; i < steps.length; i++) {
+            const el = document.getElementById(steps[i]);
+            if (el) {
+                const rect = el.getBoundingClientRect();
+                const viewportMid = window.innerHeight / 2;
+                // 如果卡片顶部在视口上半部且可见，视为活跃
+                if (rect.top < viewportMid && rect.bottom > 100) {
+                    activeIdx = i;
+                    break;
+                }
+                // 兼容：如果顶部超出但依然可见底部
+                if (rect.top < window.innerHeight - 100 && rect.bottom > 100) {
+                    activeIdx = i;
+                }
+            }
+        }
+        if (activeIdx !== currentStepIndex) {
+            currentStepIndex = activeIdx;
+            updateProgressDots(currentStepIndex);
+        }
+    }
+
+    // 滚动到指定步骤
+    function scrollToStep(stepId) {
+        const element = document.getElementById(stepId);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // 手动更新一次高亮
+            setTimeout(() => {
+                const idx = steps.indexOf(stepId);
+                if (idx !== -1) {
+                    currentStepIndex = idx;
+                    updateProgressDots(currentStepIndex);
+                }
+            }, 300);
+        }
+    }
+
+    // 绑定所有下一步按钮
+    function bindNextButtons() {
+        document.querySelectorAll('.btn-next').forEach(btn => {
+            // 避免重复绑定
+            if (btn.getAttribute('data-listener')) return;
+            btn.setAttribute('data-listener', 'true');
+            btn.addEventListener('click', (e) => {
+                const nextId = btn.getAttribute('data-next');
+                if (nextId) {
+                    scrollToStep(nextId);
+                } else if (btn.id === 'finishGuide') {
+                    // 完成时滚动回顶部，展示完成信息
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    // 简单反馈
+                    alert('✨ 部署指引已完成！请根据最后一步配置聊天模块，享受智能探索之旅 ✨');
+                }
+            });
+        });
+    }
+
+    // 监听滚动并高亮当前步骤
+    function initScrollSpy() {
+        window.addEventListener('scroll', () => {
+            highlightCurrentStepOnScroll();
+        });
+        highlightCurrentStepOnScroll();
+    }
+
+    // 初始化
+    function init() {
+        bindNextButtons();
+        updateProgressDots(0);
+        initScrollSpy();
+        // 修正一些按钮额外内容
+        const finishBtn = document.getElementById('finishGuide');
+        if (finishBtn) {
+            finishBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => {
+                    alert('🎉 部署向导已完成！\n\n牢记：\n✓ 删除 /public/setup 目录\n✓ 配置 .env API密钥\n✓ 后台聊天模块个性化配置\n 开启 AI 对话功能。');
+                }, 300);
+            });
+        }
+        // 自动检查第一个卡片可见高亮
+        setTimeout(() => highlightCurrentStepOnScroll(), 100);
+    }
+    
+    init();
+</script>
+
+</body>
+</html>

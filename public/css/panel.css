@@ -1,0 +1,466 @@
+/**
+ * @module Panel Styles
+ * @description 概念显微镜面板样式。磨砂玻璃效果、面板布局、面包屑导航、分支按钮。
+ * @author Marx-Nexus Team
+ * @version 1.0.0
+ * @dependencies base.css, animations.css
+ */
+
+/* 面板遮罩层 */
+.panel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--anim-normal) ease, visibility var(--anim-normal) ease;
+}
+
+.panel-overlay--visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 面板主体 */
+.panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    width: min(90vw, 680px);
+    max-height: 85vh;
+    z-index: 20;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--panel-radius);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--anim-normal) ease, transform var(--anim-normal) ease, visibility var(--anim-normal) ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel--visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* 面板头部 */
+.panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    min-height: 56px;
+}
+
+/* 面包屑导航 */
+.panel__header__breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+    flex: 1;
+    min-width: 0;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.panel__header__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex-shrink: 0;
+}
+
+.panel__breadcrumb__item {
+    cursor: pointer;
+    transition: color var(--anim-fast) ease;
+}
+
+.panel__breadcrumb__item:hover {
+    color: var(--accent-glow);
+}
+
+.panel__breadcrumb__separator {
+    color: var(--text-muted);
+    margin: 0 2px;
+}
+
+.panel__breadcrumb__item--current {
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: default;
+}
+
+/* 预见节点：半透明/灰色，表示"如果你不改变主意，你之前已经推演到了这里" */
+.panel__breadcrumb__item--foreseen {
+    color: var(--text-muted);
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity var(--anim-fast) ease, color var(--anim-fast) ease;
+}
+
+.panel__breadcrumb__item--foreseen:hover {
+    opacity: 0.9;
+    color: var(--accent-glow);
+}
+
+.panel__header__breadcrumb--path {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding: 3px 4px 6px 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(79, 195, 247, 0.45) transparent;
+}
+
+.panel__header__breadcrumb--path::-webkit-scrollbar {
+    height: 4px;
+}
+
+.panel__header__breadcrumb--path::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.panel__header__breadcrumb--path::-webkit-scrollbar-thumb {
+    background: rgba(79, 195, 247, 0.35);
+    border-radius: 99px;
+}
+
+.panel__breadcrumb__path-label {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid rgba(79, 195, 247, 0.22);
+    border-radius: 999px;
+    color: var(--accent-glow);
+    background: rgba(79, 195, 247, 0.08);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.panel__breadcrumb__step {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 168px;
+    height: 30px;
+    padding: 0 10px 0 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: color var(--anim-fast) ease, border-color var(--anim-fast) ease, background var(--anim-fast) ease, box-shadow var(--anim-fast) ease;
+}
+
+.panel__breadcrumb__step:hover {
+    color: var(--text-primary);
+    border-color: rgba(79, 195, 247, 0.35);
+    background: rgba(79, 195, 247, 0.1);
+}
+
+.panel__breadcrumb__step-index {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 11px;
+    line-height: 1;
+}
+
+.panel__breadcrumb__step-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.panel__breadcrumb__step--current,
+.panel__breadcrumb__step--current:hover {
+    color: #fff;
+    border-color: rgba(79, 195, 247, 0.65);
+    background: linear-gradient(135deg, rgba(79, 195, 247, 0.28), rgba(179, 136, 255, 0.18));
+    box-shadow: 0 0 16px rgba(79, 195, 247, 0.2);
+    cursor: default;
+}
+
+.panel__breadcrumb__step--current .panel__breadcrumb__step-index {
+    color: #07131d;
+    background: var(--accent-glow);
+}
+
+.panel__header__favorite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 78px;
+    padding: 6px 14px;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--btn-radius);
+    background: rgba(255, 255, 255, 0.04);
+    transition: all var(--anim-fast) ease;
+}
+
+.panel__header__favorite:hover {
+    border-color: rgba(79, 195, 247, 0.35);
+    color: var(--text-primary);
+    background: rgba(79, 195, 247, 0.08);
+}
+
+.panel__header__favorite--active {
+    color: var(--accent-secondary);
+    border-color: rgba(129, 199, 132, 0.36);
+    background: rgba(129, 199, 132, 0.12);
+}
+
+.panel__header__favorite--active:hover {
+    border-color: rgba(129, 199, 132, 0.52);
+    background: rgba(129, 199, 132, 0.18);
+}
+
+/* 深度解析按钮 */
+.panel__header__deep-parse {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    font-size: var(--font-size-sm);
+    color: var(--accent-warm);
+    border: 1px solid rgba(255, 183, 77, 0.3);
+    border-radius: var(--btn-radius);
+    background: rgba(255, 183, 77, 0.1);
+    transition: all var(--anim-fast) ease;
+}
+
+.panel__header__deep-parse:hover {
+    background: rgba(255, 183, 77, 0.2);
+    border-color: rgba(255, 183, 77, 0.5);
+}
+
+/* 关闭按钮 */
+.panel__header__close {
+    font-size: 24px;
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all var(--anim-fast) ease;
+}
+
+.panel__header__close:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 面板主体内容区 */
+.panel__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--spacing-lg);
+}
+
+.panel__body__restored-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-bottom: var(--spacing-md);
+    border-radius: 6px;
+    background: rgba(79, 195, 247, 0.10);
+    border: 1px solid rgba(79, 195, 247, 0.30);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+}
+.panel__body__restored-banner__icon {
+    color: var(--accent-glow);
+    font-size: 14px;
+    line-height: 1;
+}
+.panel__body__restored-banner__text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.panel__body__restored-banner__reset {
+    flex: none;
+    background: transparent;
+    border: 1px solid rgba(79, 195, 247, 0.5);
+    color: var(--accent-glow);
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+}
+.panel__body__restored-banner__reset:hover {
+    background: rgba(79, 195, 247, 0.18);
+}
+
+.panel__body__title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--accent-glow);
+    margin-bottom: var(--spacing-md);
+    text-shadow: 0 0 10px rgba(79, 195, 247, 0.3);
+}
+
+.panel__body__content {
+    font-size: var(--font-size-base);
+    line-height: 1.8;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+}
+
+/* 面板底部 - 分支按钮区 */
+.panel__footer {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.panel__footer__branches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+/* 分支按钮 - 药丸状 */
+.panel__branch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size: var(--font-size-sm);
+    color: var(--accent-glow);
+    background: var(--COLORS-BRANCH_BTN, rgba(79, 195, 247, 0.15));
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    border-radius: var(--btn-radius);
+    transition: all var(--anim-fast) ease;
+    cursor: pointer;
+}
+
+.panel__branch-btn:hover {
+    background: var(--COLORS-BRANCH_BTN_HOVER, rgba(79, 195, 247, 0.3));
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 10px rgba(79, 195, 247, 0.2);
+}
+
+.panel__branch-btn__arrow {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.panel__branch-btn__reason {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    position: relative; /* 为 ::after 伪元素提供定位锚点 */
+}
+
+/* 分支原因 hover 时显示完整文本的 tooltip（由 JS 动态定位） */
+.branch-tooltip {
+    position: fixed;
+    max-width: 320px;
+    min-width: 120px;
+    padding: 10px 14px;
+    font-size: var(--font-size-xs);
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: rgba(15, 23, 42, 0.96);
+    border: 1px solid rgba(79, 195, 247, 0.3);
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 0 12px rgba(79, 195, 247, 0.12);
+    white-space: normal;
+    overflow-wrap: break-word;
+    z-index: 9999;
+    pointer-events: none;
+    animation: branch-tooltip-fadeIn 0.2s ease forwards;
+}
+
+.branch-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: rgba(79, 195, 247, 0.3);
+}
+
+@keyframes branch-tooltip-fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   学习路径按钮（概念面板内）
+   ============================================================ */
+
+.panel__path-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: #a78bfa;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: var(--btn-radius);
+    cursor: pointer;
+    transition: all var(--anim-fast) ease;
+}
+
+.panel__path-btn:hover {
+    background: rgba(139, 92, 246, 0.25);
+    border-color: #a78bfa;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+}
+
+@media (max-width: 768px) {
+    .panel__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panel__header__actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+}

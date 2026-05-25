@@ -1,0 +1,240 @@
+/**
+ * @module Notes Styles
+ * @description 学习笔记面板内嵌编辑器样式
+ * @author Marx-Nexus Team
+ * @version 1.0.0
+ * @dependencies panel.css, base.css
+ */
+
+/* ===== 笔记按钮（面板头部操作栏） ===== */
+
+.panel__header__note {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    font-size: var(--font-size-sm);
+    color: var(--accent-note, #b794f6);
+    border: 1px solid rgba(183, 148, 246, 0.3);
+    border-radius: var(--btn-radius);
+    background: rgba(183, 148, 246, 0.1);
+    transition: all var(--anim-fast) ease;
+    cursor: pointer;
+    white-space: nowrap;
+    outline: none;
+}
+
+.panel__header__note:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(183, 148, 246, 0.3);
+}
+
+.panel__header__note:hover {
+    background: rgba(183, 148, 246, 0.2);
+    border-color: rgba(183, 148, 246, 0.5);
+}
+
+.panel__header__note--active {
+    color: var(--accent-note-active, #c4b5fd);
+    border-color: rgba(196, 181, 253, 0.4);
+    background: rgba(183, 148, 246, 0.18);
+}
+
+.panel__header__note--active:hover {
+    border-color: rgba(196, 181, 253, 0.6);
+    background: rgba(183, 148, 246, 0.25);
+}
+
+/* 笔记按钮上的小圆点（表示有内容） */
+.panel__header__note__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-note, #b794f6);
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity var(--anim-fast) ease;
+}
+
+.panel__header__note--has-content .panel__header__note__dot {
+    opacity: 1;
+}
+
+/* ===== 笔记面板区域（面板 body 内嵌） ===== */
+
+.notes-panel {
+    display: none; /* 默认隐藏，点击按钮后展开 */
+    flex-direction: column;
+    margin-top: var(--spacing-md);
+    border-top: 1px solid rgba(183, 148, 246, 0.15);
+    padding-top: var(--spacing-md);
+    animation: notes-slideIn 0.25s ease forwards;
+}
+
+.notes-panel--visible {
+    display: flex;
+}
+
+@keyframes notes-slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 头部：标题 + 操作 */
+.notes-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-sm);
+    gap: var(--spacing-sm);
+}
+
+.notes-panel__title {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--accent-note, #b794f6);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.notes-panel__title::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 14px;
+    background: var(--accent-note, #b794f6);
+    border-radius: 2px;
+}
+
+/* 操作按钮组 */
+.notes-panel__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.notes-panel__action-btn {
+    padding: 3px 10px;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--anim-fast) ease;
+}
+
+.notes-panel__action-btn:hover {
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.notes-panel__action-btn--danger:hover {
+    color: var(--accent-danger);
+    border-color: rgba(239, 83, 80, 0.4);
+    background: rgba(239, 83, 80, 0.08);
+}
+
+/* 保存状态提示 */
+.notes-panel__save-status {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    min-width: 60px;
+    text-align: right;
+}
+
+.notes-panel__save-status--saving {
+    color: var(--accent-warm, #ffb74d);
+}
+
+.notes-panel__save-status--saved {
+    color: var(--accent-secondary, #81c784);
+}
+
+.notes-panel__save-status--error {
+    color: var(--accent-danger, #ef5350);
+}
+
+/* 文本域 */
+.notes-panel__editor {
+    width: 100%;
+    min-height: 120px;
+    max-height: 300px;
+    padding: 12px 14px;
+    font-size: var(--font-size-sm);
+    line-height: 1.7;
+    color: var(--text-primary);
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(183, 148, 246, 0.2);
+    border-radius: 8px;
+    resize: vertical;
+    outline: none;
+    transition: border-color var(--anim-fast) ease, box-shadow var(--anim-fast) ease;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.notes-panel__editor:focus {
+    border-color: rgba(183, 148, 246, 0.45);
+    box-shadow: 0 0 0 3px rgba(183, 148, 246, 0.1);
+}
+
+.notes-panel__editor::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+/* 底部信息栏 */
+.notes-panel__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+.notes-panel__char-count {
+    flex-shrink: 0;
+}
+
+.notes-panel__hint {
+    opacity: 0.6;
+}
+
+/* 空状态 / 加载状态 */
+.notes-panel__empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.notes-panel__loading {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .notes-panel__editor {
+        min-height: 100px;
+        max-height: 200px;
+    }
+
+    .panel__header__note {
+        padding: 5px 10px;
+        font-size: var(--font-size-xs);
+    }
+}

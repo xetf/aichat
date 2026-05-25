@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>BT</title>
+    <link rel="stylesheet" href="/css/markdown.css">
+    <link rel="stylesheet" href="/chat/css/chat.css">
+</head>
+<body>
+    <div id="login-view" class="login-view" hidden>
+        <div class="login-card">
+            <div class="login-logo">BT</div>
+            <h1>请先登录</h1>
+            <p>BT 聊天需要登录后使用。登录后可以保存多轮会话和历史记录。</p>
+            <a class="primary-link" href="/dl.html">去登录</a>
+        </div>
+    </div>
+
+    <div id="chat-app" class="chat-app" hidden>
+        <aside class="chat-sidebar">
+            <div class="sidebar-top">
+                <button id="sidebar-expand-btn" class="sidebar-rail-btn sidebar-expand-btn" type="button" aria-label="展开侧边栏" title="展开 / 收起侧边栏">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5.5h16M4 12h16M4 18.5h16"></path>
+                    </svg>
+                </button>
+                <button id="new-chat-btn" class="new-chat-btn" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                    <span>新对话</span>
+                </button>
+            </div>
+            <div class="sidebar-archive-row">
+                <button id="archive-view-btn" class="new-chat-btn archive-view-btn" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"></path>
+                        <path d="M7 4h10l1 3H6l1-3Z"></path>
+                        <path d="M9 12h6"></path>
+                    </svg>
+                    <span>归档</span>
+                </button>
+            </div>
+            <div class="sidebar-search-wrap">
+                <label class="sidebar-search" for="conversation-search-input">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m16.5 16.5 4 4"></path>
+                    </svg>
+                    <input id="conversation-search-input" type="search" autocomplete="off" placeholder="搜索聊天记录">
+                </label>
+                <button id="conversation-search-clear" class="sidebar-search-clear" type="button" aria-label="清空搜索" title="清空搜索" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6 6 18"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="archive-panel" class="archive-panel" hidden>
+                <div class="archive-panel-head">
+                    <button id="archive-back-btn" class="sidebar-rail-btn" type="button" aria-label="返回" title="返回">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14M12 5l-7 7 7 7"></path>
+                        </svg>
+                    </button>
+                    <div class="archive-panel-head__title">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"></path>
+                            <path d="M7 4h10l1 3H6l1-3Z"></path>
+                            <path d="M9 12h6"></path>
+                        </svg>
+                        <span>归档</span>
+                    </div>
+                </div>
+                <div id="archive-conversation-list" class="archive-conversation-list"></div>
+            </div>
+            <div id="conversation-list" class="conversation-list"></div>
+            <div class="sidebar-bottom">
+                <div class="user-menu">
+                    <button id="user-chip" class="user-chip" type="button" aria-expanded="false" aria-controls="user-action-menu">
+                        <span id="user-avatar" class="user-avatar">用</span>
+                        <span id="user-name" class="user-name"></span>
+                    </button>
+                    <div id="user-action-menu" class="user-action-menu" hidden>
+                        <button id="memory-chat-btn" class="user-action-item" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 5a4 4 0 0 0-4 4c0 1.4.72 2.64 1.8 3.36V15h4.4v-2.64A4 4 0 0 0 12 5Z"></path>
+                                <path d="M9.5 18h5M10.5 21h3"></path>
+                            </svg>
+                            <span>记忆</span>
+                        </button>
+                        <button id="settings-chat-btn" class="user-action-item" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"></path>
+                                <path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.05.05-2.12 2.12-.05-.05a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.66V20.5h-3v-.1a1.8 1.8 0 0 0-1.1-1.66 1.8 1.8 0 0 0-1.98.36l-.05.05-2.12-2.12.05-.05A1.8 1.8 0 0 0 4.6 15a1.8 1.8 0 0 0-1.66-1.1H2.8v-3h.14A1.8 1.8 0 0 0 4.6 9.8a1.8 1.8 0 0 0-.36-1.98l-.05-.05 2.12-2.12.05.05a1.8 1.8 0 0 0 1.98.36A1.8 1.8 0 0 0 9.44 4.4v-.1h3v.1a1.8 1.8 0 0 0 1.1 1.66 1.8 1.8 0 0 0 1.98-.36l.05-.05 2.12 2.12-.05.05a1.8 1.8 0 0 0-.36 1.98 1.8 1.8 0 0 0 1.66 1.1h.14v3h-.14A1.8 1.8 0 0 0 19.4 15Z"></path>
+                            </svg>
+                            <span>设置</span>
+                        </button>
+                        <button id="export-chat-btn" class="user-action-item" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 3v12"></path>
+                                <path d="m7 10 5 5 5-5"></path>
+                                <path d="M5 21h14"></path>
+                            </svg>
+                            <span>导出</span>
+                        </button>
+                        <button id="delete-chat-btn" class="user-action-item danger" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 7h16"></path>
+                                <path d="M10 11v6M14 11v6"></path>
+                                <path d="M6 7l1 14h10l1-14"></path>
+                                <path d="M9 7V4h6v3"></path>
+                            </svg>
+                            <span>删除</span>
+                        </button>
+                        <button id="mcp-chat-btn" class="user-action-item" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 8.5v7L12 19l7-3.5v-7L12 5 5 8.5Z"></path>
+                                <path d="M12 5v14"></path>
+                                <path d="M5 8.5 12 12l7-3.5"></path>
+                            </svg>
+                            <span>MCP 工具</span>
+                        </button>
+                        <a class="user-action-item home-link" href="/index.php">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 11.5 12 5l8 6.5"></path>
+                                <path d="M6.5 10.5V20h11v-9.5"></path>
+                            </svg>
+                            <span>返回首页</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <button id="sidebar-mask" class="sidebar-mask" type="button" aria-label="关闭会话列表"></button>
+
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="header-left">
+                    <button id="mobile-sidebar-btn" class="header-icon-btn mobile-sidebar-btn" type="button" aria-label="打开会话列表">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 5.5h16M4 12h16M4 18.5h16"></path>
+                        </svg>
+                    </button>
+                    <div class="model-menu">
+                        <button id="model-switcher" class="model-switcher" type="button" aria-haspopup="listbox" aria-expanded="false" title="切换模型">
+                            <span id="model-switcher-name" class="model-switcher__name">BT</span>
+                            <svg class="model-switcher__caret" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"></path>
+                            </svg>
+                        </button>
+                        <div id="model-menu" class="model-menu__list" role="listbox" hidden></div>
+                    </div>
+                </div>
+            </header>
+
+            <section id="message-list" class="message-list">
+                <div class="empty-state"></div>
+            </section>
+            <nav id="message-navigator" class="message-navigator" aria-label="消息导航" hidden>
+                <div class="message-nav-preview" aria-live="polite"></div>
+                <div class="message-nav-track"></div>
+            </nav>
+            <button id="scroll-bottom-btn" class="scroll-bottom-btn" type="button" aria-label="跳转到底部" title="跳转到底部" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m7 10 5 5 5-5"></path>
+                </svg>
+            </button>
+
+            <footer class="composer-wrap">
+                <div id="attachment-preview" class="attachment-preview" hidden></div>
+
+                <form id="composer-form" class="composer-form">
+                    <div class="composer-plus" id="composer-plus">
+                        <button id="composer-plus-btn" class="composer-plus-btn" type="button" aria-label="添加附件" aria-haspopup="menu" aria-expanded="false">+</button>
+                        <div id="composer-plus-menu" class="composer-plus-menu" role="menu" hidden>
+                            <button class="composer-plus-menu__item" type="button" data-attach="image" id="attach-image-btn">
+                                <span class="composer-plus-menu__icon">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect x="3.5" y="4.5" width="17" height="15" rx="2.2"></rect>
+                                        <path d="m4 17 4.5-4.5 3.5 3.5 3-3 5 5"></path>
+                                        <circle cx="9" cy="9" r="1.5"></circle>
+                                    </svg>
+                                </span>
+                                <div class="composer-plus-menu__body">
+                                    <strong>添加图片</strong>
+                                    <small>JPG / PNG / WebP，仅视觉模型可用</small>
+                                </div>
+                            </button>
+                            <button class="composer-plus-menu__item" type="button" data-attach="file" id="attach-file-btn">
+                                <span class="composer-plus-menu__icon">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M14.5 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-4.5-5Z"></path>
+                                        <path d="M14.5 3.5V8.5h4.5"></path>
+                                    </svg>
+                                </span>
+                                <div class="composer-plus-menu__body">
+                                    <strong>添加文件</strong>
+                                    <small>txt / md / json / 代码 / pdf / docx</small>
+                                </div>
+                            </button>
+                            <div class="composer-plus-menu__divider" role="separator"></div>
+                            <button class="composer-plus-menu__item composer-plus-menu__item--toggle" type="button" data-toggle="reasoning" id="plus-toggle-reasoning" role="menuitemcheckbox" aria-checked="false">
+                                <span class="composer-plus-menu__icon">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M9 18h6"></path>
+                                        <path d="M10 21h4"></path>
+                                        <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2v.6h5v-.6c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"></path>
+                                    </svg>
+                                </span>
+                                <div class="composer-plus-menu__body">
+                                    <strong>思考一下</strong>
+                                    <small>开启后会让模型先思考再回答</small>
+                                </div>
+                                <span class="composer-switch" aria-hidden="true"><span class="composer-switch__thumb"></span></span>
+                            </button>
+                            <button class="composer-plus-menu__item composer-plus-menu__item--toggle" type="button" data-toggle="web_search" id="plus-toggle-web-search" role="menuitemcheckbox" aria-checked="false">
+                                <span class="composer-plus-menu__icon">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9"></circle>
+                                        <path d="M3 12h18"></path>
+                                        <path d="M12 3c2.8 3 2.8 15 0 18"></path>
+                                        <path d="M12 3c-2.8 3-2.8 15 0 18"></path>
+                                    </svg>
+                                </span>
+                                <div class="composer-plus-menu__body">
+                                    <strong>网页搜索</strong>
+                                    <small>本次发送强制联网，下一条自动关闭</small>
+                                </div>
+                                <span class="composer-switch" aria-hidden="true"><span class="composer-switch__thumb"></span></span>
+                            </button>
+                            <button class="composer-plus-menu__item composer-plus-menu__item--toggle" type="button" data-toggle="tools" id="plus-toggle-tools" role="menuitemcheckbox" aria-checked="true">
+                                <span class="composer-plus-menu__icon">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5L14.5 12l-2.5-2.5 2.7-3.2Z"></path>
+                                    </svg>
+                                </span>
+                                <div class="composer-plus-menu__body">
+                                    <strong>工具调用</strong>
+                                    <small>关掉后本助手不会调用任何工具</small>
+                                </div>
+                                <span class="composer-switch" aria-hidden="true"><span class="composer-switch__thumb"></span></span>
+                            </button>
+                        </div>
+                        <input type="file" id="image-file-input" accept="image/*" multiple hidden>
+                        <input type="file" id="text-file-input" accept=".txt,.md,.markdown,.json,.csv,.tsv,.log,.xml,.yml,.yaml,.toml,.ini,.html,.htm,.css,.js,.ts,.tsx,.jsx,.py,.rb,.go,.rs,.java,.c,.h,.cpp,.hpp,.cs,.php,.sh,.bat,.sql,.pdf,.docx,text/*" multiple hidden>
+                    </div>
+                    <div class="image-options-wrap" id="image-options-wrap" hidden>
+                        <button id="image-options-btn" class="composer-tool-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="画图参数" title="画图参数">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 6h12M4 12h16M4 18h8"></path>
+                                <circle cx="18" cy="6" r="2"></circle>
+                                <circle cx="20" cy="12" r="2"></circle>
+                                <circle cx="14" cy="18" r="2"></circle>
+                            </svg>
+                            <span>参数</span>
+                        </button>
+                        <div id="image-options-menu" class="image-options-menu" role="menu" hidden>
+                            <div class="image-options-menu__title">画图参数 <small>留空使用模型默认</small></div>
+                            <label class="image-options-menu__row">
+                                <span>尺寸</span>
+                                <select id="image-mode-size">
+                                    <option value="">默认</option>
+                                    <option value="1024x1024">1024×1024 方形</option>
+                                    <option value="1024x1792">1024×1792 竖图</option>
+                                    <option value="1792x1024">1792×1024 横图</option>
+                                    <option value="1536x1024">1536×1024 宽屏</option>
+                                    <option value="2048x2048">2048×2048 高清</option>
+                                    <option value="512x512">512×512 小图</option>
+                                </select>
+                            </label>
+                            <label class="image-options-menu__row">
+                                <span>张数</span>
+                                <select id="image-mode-count">
+                                    <option value="">默认</option>
+                                    <option value="1">1 张</option>
+                                    <option value="2">2 张</option>
+                                    <option value="3">3 张</option>
+                                    <option value="4">4 张</option>
+                                </select>
+                            </label>
+                            <label class="image-options-menu__row">
+                                <span>质量</span>
+                                <select id="image-mode-quality">
+                                    <option value="">默认</option>
+                                    <option value="standard">standard</option>
+                                    <option value="hd">hd 高清</option>
+                                    <option value="high">high</option>
+                                </select>
+                            </label>
+                            <div class="image-options-menu__hint">参数会按后台配置发送到聊天画图或 Images Generations 接口；如果模型不支持会被忽略。</div>
+                        </div>
+                    </div>
+                    <textarea id="message-input" class="message-input" rows="1" placeholder="给 BT 发消息"></textarea>
+                    <button id="send-btn" class="send-btn" type="submit" aria-label="发送">
+                        <svg class="send-btn__icon send-btn__icon--send" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 19V5M5 12l7-7 7 7"></path>
+                        </svg>
+                        <svg class="send-btn__icon send-btn__icon--stop" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="6.5" y="6.5" width="11" height="11" rx="1.5"></rect>
+                        </svg>
+                    </button>
+                </form>
+                <div id="status-line" class="status-line">Enter 发送，Shift + Enter 换行</div>
+            </footer>
+        </main>
+    </div>
+
+    <div id="image-lightbox" class="image-lightbox" hidden role="dialog" aria-modal="true" aria-label="查看图片">
+        <button class="image-lightbox__close" type="button" aria-label="关闭">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18"></path>
+            </svg>
+        </button>
+        <button class="image-lightbox__download" type="button" aria-label="下载图片">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11M7 10l5 5 5-5"></path>
+                <path d="M5 20h14"></path>
+            </svg>
+            <span>下载</span>
+        </button>
+        <img class="image-lightbox__img" alt="">
+    </div>
+
+    <div id="settings-modal" class="modal-backdrop" hidden>
+        <div class="modal-card settings-modal-card">
+            <div class="modal-head">
+                <div>
+                    <h2>会话设置</h2>
+                    <p>当前会话提示词只作用于本会话；全局提示词只对当前登录用户生效。</p>
+                </div>
+                <button id="settings-close-btn" class="icon-btn" type="button">×</button>
+            </div>
+            <div class="settings-tabs" role="tablist" aria-label="提示词设置">
+                <button type="button" class="settings-tab active" data-settings-tab="conversation">当前会话</button>
+                <button type="button" class="settings-tab" data-settings-tab="global">全局提示词</button>
+            </div>
+            <div class="settings-body">
+                <section class="settings-pane active" data-settings-pane="conversation">
+                    <form id="settings-form" class="settings-form">
+                        <label>
+                            <span>标题</span>
+                            <input id="settings-title" class="settings-input" maxlength="80" placeholder="新对话">
+                        </label>
+                        <label>
+                            <span>系统指令</span>
+                            <textarea id="settings-system-prompt" class="settings-textarea" maxlength="4000" rows="8" placeholder="例如：你是一位严谨、直接的助手。留空则不添加系统指令。"></textarea>
+                        </label>
+                        <label class="settings-check">
+                            <input id="settings-memory-enabled" type="checkbox">
+                            <span>本会话启用长期记忆</span>
+                        </label>
+                        <div class="settings-actions">
+                            <button id="settings-cancel-btn" class="ghost-btn" type="button">取消</button>
+                            <button class="solid-btn" type="submit">保存</button>
+                        </div>
+                    </form>
+                </section>
+                <section class="settings-pane" data-settings-pane="global">
+                    <form id="global-prompt-form" class="settings-form global-prompt-form">
+                        <label>
+                            <span>名称</span>
+                            <input id="global-prompt-title" class="settings-input" maxlength="80" placeholder="例如：回答风格">
+                        </label>
+                        <label>
+                            <span>全局系统提示词</span>
+                            <textarea id="global-prompt-content" class="settings-textarea" maxlength="4000" rows="6" placeholder="这条提示词会在当前账号的每次对话中发送。"></textarea>
+                        </label>
+                        <label class="settings-check">
+                            <input id="global-prompt-enabled" type="checkbox" checked>
+                            <span>创建后立即启用</span>
+                        </label>
+                        <div class="settings-actions">
+                            <span id="global-prompt-status" class="global-prompt-status"></span>
+                            <button id="global-prompt-save-btn" class="solid-btn" type="submit">新增全局提示词</button>
+                        </div>
+                    </form>
+                    <div class="global-prompt-list-head">
+                        <div>
+                            <strong>已保存的全局提示词</strong>
+                            <span id="global-prompt-list-count">0 条</span>
+                        </div>
+                        <button id="global-prompt-refresh-btn" class="ghost-btn" type="button">刷新</button>
+                    </div>
+                    <div id="global-prompt-list" class="global-prompt-list"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div id="memory-modal" class="modal-backdrop" hidden>
+        <div class="modal-card memory-modal-card">
+            <div class="modal-head memory-modal-head">
+                <div class="memory-heading">
+                    <span class="memory-heading-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 2.1 1.1 3.7 2.4 5l.6 3h6l.6-3C16.9 12.7 18 11.1 18 9a6 6 0 0 0-6-6Z"></path><path d="M9 21h6"></path><path d="M10 17h4"></path></svg>
+                    </span>
+                    <div>
+                        <span class="memory-heading-kicker">Memory Center</span>
+                        <h2>长期记忆</h2>
+                        <p>管理会被长期保留的用户偏好、项目背景和稳定事实，并注入到已启用记忆的会话。</p>
+                    </div>
+                </div>
+                <button id="memory-close-btn" class="icon-btn" type="button">×</button>
+            </div>
+
+            <div class="memory-tabs" role="tablist">
+                <button type="button" class="memory-tab active" data-memory-tab="manual">
+                    <span class="memory-tab-icon" aria-hidden="true">✦</span>
+                    <span><strong>手动添加</strong><small>直接保存重要事实</small></span>
+                </button>
+                <button type="button" class="memory-tab" data-memory-tab="import">
+                    <span class="memory-tab-icon" aria-hidden="true">⇩</span>
+                    <span><strong>导入文件</strong><small>从文本自动提炼</small></span>
+                </button>
+                <button type="button" class="memory-tab" data-memory-tab="extract">
+                    <span class="memory-tab-icon" aria-hidden="true">◇</span>
+                    <span><strong>对话提炼</strong><small>从当前会话生成</small></span>
+                </button>
+            </div>
+
+            <div class="memory-modal-body">
+            <!-- 手动添加 -->
+            <section class="memory-pane" data-memory-pane="manual">
+                <form id="memory-form" class="settings-form memory-form">
+                    <label class="memory-field">
+                        <span class="memory-field-head">
+                            <span>新增记忆</span>
+                            <small id="memory-char-counter">0 / 4000</small>
+                        </span>
+                        <textarea id="memory-content" class="settings-textarea memory-input" maxlength="4000" rows="5" placeholder="例如：用户偏好简洁直接的回答；正在维护一个 PHP + SQLite 的聊天模块；更喜欢中文界面。"></textarea>
+                    </label>
+                    <div class="memory-hint-chips" aria-label="适合保存的内容">
+                        <span>适合保存</span>
+                        <em>偏好</em>
+                        <em>项目背景</em>
+                        <em>长期目标</em>
+                        <em>稳定事实</em>
+                    </div>
+                    <div class="settings-actions">
+                        <button id="memory-save-btn" class="solid-btn" type="submit">保存记忆</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 导入文件 -->
+            <section class="memory-pane" data-memory-pane="import" hidden>
+                <div class="memory-import-box">
+                    <div class="memory-pane-card">
+                        <strong>导入现有资料</strong>
+                        <p class="memory-pane-hint">把其他 AI 平台导出的 .md / .txt / .json，或直接粘贴文本，交给记忆提炼模型自动整理成条目。</p>
+                    </div>
+                    <label class="memory-file-drop" id="memory-file-drop">
+                        <input type="file" id="memory-file-input" accept=".md,.markdown,.txt,.json" hidden>
+                        <span class="memory-file-drop-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 3v11"></path><path d="m7 9 5 5 5-5"></path><path d="M5 19h14"></path></svg>
+                        </span>
+                        <span class="memory-file-drop-text">点击选择文件，或拖拽到这里</span>
+                        <span class="memory-file-drop-sub">支持 .md / .txt / .json，单文件 ≤ 10 MB</span>
+                        <span class="memory-file-drop-name" id="memory-file-name"></span>
+                    </label>
+                    <details class="memory-paste-toggle">
+                        <summary>或者直接粘贴文本</summary>
+                        <textarea id="memory-import-text" class="settings-textarea memory-input" rows="6" placeholder="粘贴一段对话 / 笔记 / 设定文档..."></textarea>
+                    </details>
+                    <div class="settings-actions">
+                        <span id="memory-import-status" class="hint"></span>
+                        <button class="solid-btn" type="button" id="memory-import-btn">开始提炼并导入</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 从对话提炼 -->
+            <section class="memory-pane" data-memory-pane="extract" hidden>
+                <div class="memory-import-box">
+                    <div class="memory-pane-card">
+                        <strong>从当前会话提炼</strong>
+                        <p class="memory-pane-hint">扫描当前打开的会话，只提取可长期复用的稳定信息，适合在一段较长对话结束后使用。</p>
+                    </div>
+                    <div id="memory-extract-info" class="memory-extract-info">未选中会话</div>
+                    <div class="settings-actions">
+                        <span id="memory-extract-status" class="hint"></span>
+                        <button class="solid-btn" type="button" id="memory-extract-btn">从当前会话提炼</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="memory-list-head">
+                <div>
+                    <h3 class="memory-list-title">已有记忆</h3>
+                    <p id="memory-list-count" class="memory-list-count">正在同步...</p>
+                </div>
+                <button id="memory-refresh-btn" class="ghost-btn memory-refresh-btn" type="button">刷新</button>
+            </div>
+            <div class="memory-tools">
+                <label class="memory-search">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+                    <input id="memory-search-input" type="search" placeholder="搜索记忆内容">
+                </label>
+                <div class="memory-filter-row" aria-label="记忆来源筛选">
+                    <button type="button" class="memory-filter-chip active" data-memory-source-filter="all">全部</button>
+                    <button type="button" class="memory-filter-chip" data-memory-source-filter="manual">手动添加</button>
+                    <button type="button" class="memory-filter-chip" data-memory-source-filter="auto">系统自动提炼</button>
+                </div>
+                <div class="memory-filter-row" aria-label="记忆状态筛选">
+                    <button type="button" class="memory-filter-chip active" data-memory-status-filter="all">全部活动</button>
+                    <button type="button" class="memory-filter-chip" data-memory-status-filter="enabled">已启用</button>
+                    <button type="button" class="memory-filter-chip" data-memory-status-filter="pinned">置顶</button>
+                    <button type="button" class="memory-filter-chip" data-memory-status-filter="vector">待向量</button>
+                </div>
+            </div>
+            <div id="memory-embedding-bar" class="memory-embedding-bar" hidden></div>
+            <div id="memory-list" class="memory-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/core/markdown-renderer.js"></script>
+    <script src="/chat/js/api.js"></script>
+    <script src="/chat/js/state.js"></script>
+    <script src="/chat/js/lightbox.js"></script>
+    <script src="/chat/js/renderer.js"></script>
+    <script src="/chat/js/attachments.js"></script>
+    <script src="/chat/js/app.js"></script>
+</body>
+</html>

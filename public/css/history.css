@@ -1,0 +1,194 @@
+/**
+ * @module History Styles
+ * @description 浏览历史抽屉样式
+ * @author Marx-Nexus Team
+ * @version 1.0.0
+ * @dependencies base.css
+ */
+
+/* 历史抽屉 */
+.history-drawer {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%) translateX(20px);
+    width: min(360px, calc(100vw - 48px));
+    max-height: min(70vh, 520px);
+    display: flex;
+    flex-direction: column;
+    background: rgba(16, 22, 35, 0.96);
+    border: 1px solid rgba(79, 195, 247, 0.22);
+    border-radius: var(--panel-radius);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-lg), 0 0 24px rgba(79, 195, 247, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--anim-normal) ease, transform var(--anim-normal) ease, visibility var(--anim-normal) ease;
+    overflow: hidden;
+    z-index: 30;
+}
+
+.history-drawer--visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* 头部 */
+.history-drawer__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+}
+
+.history-drawer__title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.history-drawer__subtitle {
+    margin-top: 4px;
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+.history-drawer__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.history-drawer__clear-btn {
+    padding: 4px 10px;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--anim-fast) ease;
+}
+
+.history-drawer__clear-btn:hover {
+    color: var(--accent-danger);
+    border-color: rgba(239, 83, 80, 0.4);
+    background: rgba(239, 83, 80, 0.08);
+}
+
+.history-drawer__close {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--text-secondary);
+    background: transparent;
+    cursor: pointer;
+    transition: background var(--anim-fast) ease, color var(--anim-fast) ease;
+}
+
+.history-drawer__close:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+/* 列表区 */
+.history-drawer__list {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.history-drawer__loading {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* 空状态 */
+.history-drawer__empty {
+    padding: 32px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.history-drawer__empty__hint {
+    margin-top: 8px;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+/* 历史条目 */
+.history-drawer__item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: border-color var(--anim-fast) ease, transform var(--anim-fast) ease, background var(--anim-fast) ease;
+}
+
+.history-drawer__item:last-child {
+    margin-bottom: 0;
+}
+
+.history-drawer__item:hover {
+    transform: translateX(-2px);
+    border-color: rgba(79, 195, 247, 0.32);
+    background: rgba(79, 195, 247, 0.08);
+}
+
+.history-drawer__item__main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.history-drawer__item__keyword {
+    color: var(--accent-glow);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+}
+
+.history-drawer__item__source {
+    flex-shrink: 0;
+    padding: 2px 8px;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+}
+
+.history-drawer__item__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .history-drawer {
+        right: 16px;
+        left: 16px;
+        width: auto;
+        max-height: 60vh;
+    }
+}

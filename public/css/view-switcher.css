@@ -1,0 +1,51 @@
+/**
+ * @file view-switcher.css
+ * @brief 顶栏视图切换控件（思想星空 / 概念图谱）的样式
+ */
+
+.view-switcher {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    background: rgba(20, 20, 35, 0.55);
+    border: 1px solid rgba(196, 181, 224, 0.2);
+    border-radius: 22px;
+    padding: 4px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    user-select: none;
+}
+
+.view-switcher__btn {
+    appearance: none;
+    background: transparent;
+    color: #b8b3c8;
+    border: none;
+    border-radius: 18px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+    letter-spacing: 0.5px;
+}
+
+.view-switcher__btn:hover {
+    color: #ffffff;
+}
+
+.view-switcher__btn.active {
+    background: linear-gradient(135deg, #4fc3f7 0%, #c4b5e0 100%);
+    color: #0d0d1a;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(79, 195, 247, 0.4);
+}
+
+/* 移动端隐藏（public/index.php 仅桌面端使用，但作防御） */
+@media (max-width: 768px) {
+    .view-switcher { display: none; }
+}
